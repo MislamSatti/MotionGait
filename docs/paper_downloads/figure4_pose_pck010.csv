@@ -1,0 +1,15 @@
+﻿Dataset,Method,Head,Shoulder,Elbow,Hip,Knee
+Human3.6M,HRNet,89,88,70,75,76
+Human3.6M,RMPE,88,86,70,73,66
+Human3.6M,OpenPose,90,87,72,74,68
+Human3.6M,GAN-BodyPose,90,89,83,82,80
+Human3.6M,MotionGait,89,88,74,76,78
+Human3.6M,RTMPose-M,87,90,90,88,92
+Human3.6M,ViTPose++-B,90,88,88,89,91
+HPV,HRNet,88,87,79,75,74
+HPV,RMPE,88,86,73,71,70
+HPV,OpenPose,89,87,73,72,71
+HPV,GAN-BodyPose,90,89,82,80,79
+HPV,MotionGait,89,88,76,75,76
+HPV,RTMPose-M,92,92,84,83,81
+HPV,ViTPose++-B,93,91,85,82,82

@@ -1,0 +1,5 @@
+﻿Dataset,Text model,Motion model,Recall,Rank,nDCG
+KIT-ML,T5 + LSTM,ViT,32.0,51.1,0.720
+KIT-ML,CLIP,ViT,42.6,35.5,0.740
+HumanML3D,T5 + LSTM,ViT,19.4,234,0.768
+HumanML3D,CLIP,ViT,24.8,166,0.782

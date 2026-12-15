@@ -1,0 +1,6 @@
+﻿Motion sequence,SSIM,FID
+Straight line walk,0.027,369.83
+Uneven walk,0.024,369.00
+Walk slow and toe,0.022,451.56
+Walk with big turn,0.022,407.09
+Walk with turn,0.029,353.91

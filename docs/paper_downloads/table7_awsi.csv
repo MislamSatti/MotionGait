@@ -1,0 +1,6 @@
+﻿Motion sequence,SSIM,NCC,HCS,ORB,PH,AWSI
+Walk towards fast,0.810,0.017,0.998,0.167,0.921,0.798
+Stand on one foot,0.881,0.434,0.999,0.297,0.937,0.856
+Turn around and walk,0.810,0.082,0.999,0.162,0.875,0.794
+Stand with feet together,0.786,0.009,0.998,0.194,0.828,0.779
+Walk with turn,0.780,0.009,0.998,0.194,0.828,0.777

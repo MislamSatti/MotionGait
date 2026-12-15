@@ -1,0 +1,78 @@
+# MotionGait: setup and workflow
+
+## 1. Create a Python environment
+The local pose and illustration workflow uses Python 3.13 on Windows.
+Run these commands in PowerShell after extracting the code package:
+
+py -3.13 -m venv .venv-pose
+.\.venv-pose\Scripts\python.exe -m pip install --upgrade pip
+.\.venv-pose\Scripts\python.exe -m pip install -r requirements-pose.txt
+
+The packaged single-video runner uses CPU ONNX Runtime.
+Its first prepare downloads YOLOX-S, RTMPose-M and ViTPose ONNX weights.
+
+## 2. Optional PyTorch / NVIDIA CUDA environment
+Use a separate environment for PyTorch-based motion models and 3D lifting:
+
+py -3.13 -m venv .venv-torch
+.\.venv-torch\Scripts\python.exe -m pip install --upgrade pip
+.\.venv-torch\Scripts\python.exe -m pip install torch --index-url https://download.pytorch.org/whl/cu128
+.\.venv-torch\Scripts\python.exe -c "import torch; print('PyTorch:', torch.__version__); print('CUDA:', torch.version.cuda); print('GPU available:', torch.cuda.is_available())"
+
+Install a compatible NVIDIA driver. Select the PyTorch build for your hardware:
+https://pytorch.org/get-started/locally/
+Configure the execution provider for each inference framework.
+The local folder batch used ONNX Runtime DirectML, a separate Windows backend:
+https://onnxruntime.ai/docs/execution-providers/DirectML-ExecutionProvider.html
+
+## 3. Extract 2D poses from a video
+Run from the extracted package root:
+
+.\.venv-pose\Scripts\python.exe pose_estimation\run.py --prepare
+.\.venv-pose\Scripts\python.exe pose_estimation\run.py --input "C:\data\walking.mp4" --output pose_estimation\outputs\walking
+.\.venv-pose\Scripts\python.exe pose_estimation\export_results.py pose_estimation\outputs\walking
+
+Outputs include per-model overlays and JSONL records with frame indices,
+timestamps, person boxes, 17 COCO joint coordinates and confidence scores.
+The export command adds CSV, NPZ and skeleton-only videos. Detection slots
+identify per-frame detections; confirm target continuity in multi-person scenes.
+
+## 4. Review reference skeletons
+Extract HPV_annotation_review_tool.zip and open index.html in a browser.
+The included 100-frame review collection has model-assisted draft coordinates.
+Confirm the target person and anatomical left/right; inspect each joint.
+Keep correct coordinates, click to correct misplaced visible joints, and use
+Occluded / ambiguous or Outside image where appropriate. Unresolved joints
+must be assigned a status. Mark the frame checked and export annotations JSON.
+Import JSON restores a review; export JSON to save a portable copy.
+Draft coordinates become reviewed annotations only through actual review.
+
+## 5. MotionGait methodology
+1. Organize HPV videos and SynTexD descriptions; keep participant-related clips
+   together when preparing dataset partitions.
+2. Detect people and estimate image-space joints. The original paper frontend
+   uses YOLOv3 + HRNet; RTMPose and ViTPose are modern-estimator comparisons.
+   The supplied ONNX comparison runner uses YOLOX-S person detection.
+3. Review 2D reference joints and visibility, then freeze the reference export.
+   Compare predictions with the same reference and PCK normalization.
+4. Encode spatial-temporal motion using the ViT motion encoder and paired
+   KIT-ML / HumanML3D text using CLIP; use contrastive alignment.
+5. Represent HPV video and SynTexD descriptors through the language anchor;
+   use the multi-positive objective for shared descriptions.
+6. Condition DDPM / TC-GM denoising on text to generate motion sequences.
+7. Compare pose PCK, text-motion retrieval, generated-motion similarity,
+   ASI and AWSI using the definitions and tables in the manuscript.
+
+The included runnable source package contains the 2D pose runner and exporter.
+Steps 4-7 describe motion-language alignment, generation and comparative analysis.
+Use the linked repositories for training code, model downloads and dataset preparation.
+
+## 6. 3D illustration
+The page's actual demonstration uses pretrained VideoPose3D on RTMPose keypoints.
+https://github.com/facebookresearch/VideoPose3D
+Use the upstream COCO-input checkpoint and coordinate/joint conventions.
+Keep temporal context in order; stop at shot boundaries. Predictions are
+root-relative estimated 3D, with the root translation removed.
+The page includes the actual demo NPZ and provenance in its downloads folder.
+VideoPose3D is the illustration's lifter; the paper describes a
+PoseFormer-inspired reconstruction component.

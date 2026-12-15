@@ -1,0 +1,6 @@
+﻿sample_id,instruction,match,source_recording_id,start_frame,end_frame_exclusive,fps
+HPV-GENAI-0001,Walk normally while swinging your arms naturally,good,5ae18b21ab21,390,480,30.0
+HPV-GENAI-0002,"Walk in a straight line, placing the heel of one foot directly in front of the toes of the other foot",good,989089e92784,5400,5490,30.0
+HPV-GENAI-0003,walk heel-to-toe in a straight line,good,989089e92784,5280,5370,30.0
+HPV-GENAI-0004,Turn around and walk back to the starting point,good,6e5f719a58e6,696,786,30.0
+HPV-GENAI-0005,walk in the opposite direction,good,6e5f719a58e6,840,930,30.0

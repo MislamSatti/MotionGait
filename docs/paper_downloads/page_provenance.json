@@ -1,0 +1,10 @@
+{
+  "source_pdf_name": "MotionGait__A_Multimodal_Approach_to_Assessing_Gait_Using_Vision_and_Language_Modeling__4_ (5).pdf",
+  "source_pdf_sha256": "334cb242175f84ee7ba8cd64e4dc938f8e46e43a9400157238231505da3bff37",
+  "version_date": "2026-12-13",
+  "figures": "Extracted from PDF pages 12\u201314, unchanged",
+  "tables": "Transcribed from Tables 3\u20137 and Figure 4",
+  "dataset_statistics": "Reported values from Table 1 and section 2.1.2",
+  "scope": "Paper companion; no local audit sample counts or independently recomputed results shown.",
+  "additional_illustrations": "Actual 150-frame RTMPose + VideoPose3D walking demo and a 100-frame walking-only montage; separate from reported manuscript result tables. Source links are recovered candidates, not fully verified online clip alignments."
+}

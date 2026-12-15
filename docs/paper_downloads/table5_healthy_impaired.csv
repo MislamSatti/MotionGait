@@ -1,0 +1,6 @@
+﻿Activity,PCK,OKS,MPJPE,N-MPJPE,DTW,SMAPE,ASI
+Straight line walk,0.393,0.991,0.225,0.248,23.27,14.27,0.292
+Stand on one foot,0.424,0.992,0.215,0.395,24.76,12.24,0.286
+Stand on both feet,0.878,0.997,0.322,0.358,42.35,32.63,0.237
+Walk tandem slow,0.393,0.986,0.833,1.008,72.86,41.18,1.000
+Walk with turn,0.424,0.990,0.142,0.186,21.65,9.910,0.253
