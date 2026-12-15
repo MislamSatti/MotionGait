@@ -1,0 +1,61 @@
+name: Publish MotionGait website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import uploaded project into repository
+        if: ${{ hashFiles('docs/index.html') == '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          asset_id=$(gh api "repos/$GITHUB_REPOSITORY/releases" --jq '[.[] | .assets[] | select(.name == "MotionGait_project.zip")][0].id')
+          test "$asset_id" != "null"
+          gh api "repos/$GITHUB_REPOSITORY/releases/assets/$asset_id" -H "Accept: application/octet-stream" > /tmp/motiongait.zip
+          python - <<'PY'
+          import pathlib, zipfile
+          root = pathlib.Path("docs").resolve()
+          root.mkdir(exist_ok=True)
+          with zipfile.ZipFile("/tmp/motiongait.zip") as archive:
+              for item in archive.infolist():
+                  target = (root / item.filename).resolve()
+                  if not target.is_relative_to(root):
+                      raise ValueError("Unsafe archive path")
+              archive.extractall(root)
+          assert (root / "index.html").is_file()
+          (root / ".nojekyll").touch()
+          pathlib.Path("README.md").write_text("# MotionGait\n\nVisit the public project website: https://mislamsatti.github.io/MotionGait/\n\nThe complete website and supporting materials are stored in `docs/`, including the manuscript, figures, videos, dataset examples, and pose-processing code.\n\nSee `docs/README_PAPER_PAGE.txt` for the scope and provenance of the supplied materials.\n")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs README.md
+          git commit -m "Import complete MotionGait website and project materials"
+          git push origin HEAD:main
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload website
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - name: Publish website on GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
